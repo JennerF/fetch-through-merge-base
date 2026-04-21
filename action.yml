@@ -82,11 +82,6 @@ runs:
       shell: bash
       run: |
         cat ${GITHUB_ACTION_PATH}/src/misc/banner.txt
-    - id: setup-python
-      uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
-      with:
-        python-version: "3.12"
-        update-environment: false
     - id: setup-gha-timer
       uses: fulcrumgenomics/gha-timer@d0d886fa587c7f4f714e64d84aa6e274e818d48b # v1.1.1
       with:
@@ -149,7 +144,7 @@ runs:
         gha-timer start --name "Falling back to fetching all...🚦"
         cd $WORKING_DIRECTORY;
         git fetch --all --unshallow --verbose;
-        "${{ steps.setup-python.outputs.python-path }}" ${{ github.action_path }}/src/scripts/git_ungraft.py;
+        bash ${{ github.action_path }}/src/scripts/git_ungraft.sh;
         echo -n "Verifying merge-base: "
         gha-timer elapsed --outcome success --name "Falling back to fetching all...🚦"
         git merge-base $BASE_REF $HEAD_REF

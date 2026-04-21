@@ -52,7 +52,7 @@ GITHUB_HEAD_REF=$(git rev-parse "__github_head_ref__");
 # For merge commits we need to fetch both parents (e.g. from GitHub PRs)
 git_fetch_parents "${GITHUB_BASE_REF}";
 git_fetch_parents "${GITHUB_HEAD_REF}";
-python ${SCRIPT_DIR}/git_ungraft.py;
+bash ${SCRIPT_DIR}/git_ungraft.sh;
 
 # keep fetching deeper until we find the common ancestor reference
 while [ -z "$( git merge-base "__github_base_ref__" "__github_head_ref__" )" ]; do
@@ -69,7 +69,7 @@ while [ -z "$( git merge-base "__github_base_ref__" "__github_head_ref__" )" ]; 
   # fetch deeper
   git fetch --quiet --update-shallow --deepen="$DEEPEN_LENGTH" origin "$GITHUB_HEAD_REF";
   git fetch --quiet --update-shallow --deepen="$DEEPEN_LENGTH" origin "$GITHUB_BASE_REF";
-  python ${SCRIPT_DIR}/git_ungraft.py;
+  bash ${SCRIPT_DIR}/git_ungraft.sh;
   echo "Deepend search by ${DEEPEN_LENGTH}‼️";
   gha-timer elapsed --outcome skipped
   gha-timer start --name "Attempts remaining: ${FAIL_AFTER} 🚦"
